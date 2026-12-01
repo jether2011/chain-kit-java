@@ -1,0 +1,111 @@
+{
+  "title": "Chain Kit Java — Proposed EVM SDK Architecture",
+  "kind": "architecture",
+  "status": "candidate-unvalidated",
+  "description": "Archify-oriented intermediate source; adapt to installed skill schema",
+  "nodes": [
+    {
+      "id": "application",
+      "label": "Java / Kotlin Application",
+      "group": "consumer"
+    },
+    {
+      "id": "facade",
+      "label": "ChainKit Facade",
+      "group": "sdk"
+    },
+    {
+      "id": "core",
+      "label": "Transaction & Read Core",
+      "group": "sdk"
+    },
+    {
+      "id": "rpc",
+      "label": "RPC Port / HTTP Adapter",
+      "group": "sdk"
+    },
+    {
+      "id": "evm",
+      "label": "ABI & EVM Codec",
+      "group": "sdk"
+    },
+    {
+      "id": "signer",
+      "label": "Signer Port / Adapter",
+      "group": "sdk"
+    },
+    {
+      "id": "node",
+      "label": "EVM Node",
+      "group": "external"
+    },
+    {
+      "id": "vault",
+      "label": "External Key Store / HSM",
+      "group": "external"
+    },
+    {
+      "id": "spring",
+      "label": "Optional Spring Boot Starter",
+      "group": "adapter"
+    }
+  ],
+  "edges": [
+    {
+      "from": "application",
+      "to": "facade",
+      "label": "calls"
+    },
+    {
+      "from": "spring",
+      "to": "facade",
+      "label": "configures"
+    },
+    {
+      "from": "facade",
+      "to": "core",
+      "label": "delegates"
+    },
+    {
+      "from": "core",
+      "to": "rpc",
+      "label": "queries/broadcasts"
+    },
+    {
+      "from": "core",
+      "to": "evm",
+      "label": "encodes"
+    },
+    {
+      "from": "core",
+      "to": "signer",
+      "label": "signs"
+    },
+    {
+      "from": "rpc",
+      "to": "node",
+      "label": "JSON-RPC"
+    },
+    {
+      "from": "signer",
+      "to": "vault",
+      "label": "key operations"
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "sdk",
+      "label": "Embedded ChainKit JVM libraries"
+    },
+    {
+      "id": "external",
+      "label": "Outside host trust boundary"
+    }
+  ],
+  "notes": [
+    "SDK is not a hosted service",
+    "RPC responses are untrusted",
+    "No private key persistence in core",
+    "No actual code has been implemented"
+  ]
+}

@@ -1,0 +1,15 @@
+flowchart TD
+  API[chainkit-api]
+  CORE[chainkit-core] --> API
+  RPC[chainkit-rpc] --> API
+  CRYPTO[chainkit-crypto] --> API
+  ABI[chainkit-abi] --> API
+  EVM[chainkit-evm] --> API
+  EVM --> CRYPTO
+  CORE --> ABI
+  CORE --> EVM
+  CONTRACTS[chainkit-contracts] --> API
+  CONTRACTS --> ABI
+  SPRING[chainkit-spring-boot-starter] --> CORE
+  SPRING --> RPC
+  SPRING --> CONTRACTS

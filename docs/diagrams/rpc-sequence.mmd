@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor App
+  participant Client as Typed RPC Client
+  participant Adapter as HTTP RPC Adapter
+  participant Node as EVM Node
+  App->>Client: blockNumberAsync()
+  Client->>Adapter: RPC method + params
+  Adapter->>Node: POST JSON-RPC 2.0
+  alt valid result
+    Node-->>Adapter: result + matching id
+    Adapter-->>Client: typed quantity
+    Client-->>App: block number
+  else failure
+    Node-->>Adapter: error / timeout / malformed
+    Adapter-->>App: typed exception
+  end

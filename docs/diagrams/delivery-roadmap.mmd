@@ -1,0 +1,9 @@
+flowchart LR
+  A[Module Skeleton + CI] --> B[Typed Domain + RPC Reads]
+  B --> C[Wallet and EIP-1559]
+  C --> D[Nonce + Confirmation]
+  B --> E[ABI Codec]
+  D --> F[ERC-20 Contracts]
+  E --> F
+  F --> G[Spring Boot Starter]
+  G --> H[Security Review + Release]

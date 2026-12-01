@@ -1,0 +1,7 @@
+flowchart LR
+  APP[Host Application] --> SDK[ChainKit SDK]
+  SDK --> RPC[Untrusted RPC Provider]
+  RPC --> CHAIN[(EVM Chain)]
+  SDK --> PORT[Signer Port]
+  PORT --> HSM[(HSM / Keys)]
+  SDK -. sanitized signals .-> OBS[(Logs / Metrics / Traces)]

@@ -1,0 +1,13 @@
+flowchart TB
+  A[Java / Kotlin Application] --> F[ChainKit Facade]
+  F --> CORE[Core Use Cases]
+  CORE --> R[RPC Port]
+  CORE --> S[Signer Port]
+  CORE --> ABI[ABI Port / Codec]
+  CORE --> TX[EVM Transaction Codec]
+  R --> HTTP[HTTP JSON-RPC Adapter]
+  HTTP --> NODE[(EVM Execution Node)]
+  S --> CRYPTO[Local / External Signer Adapter]
+  CRYPTO --> VAULT[(Key Material / HSM)]
+  SPRING[Optional Spring Boot Starter] --> F
+  ERC[ERC-20 Adapter] --> CORE

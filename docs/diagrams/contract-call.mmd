@@ -1,0 +1,9 @@
+flowchart LR
+  A[Java Caller] --> E[ERC-20 API]
+  E --> B[Contract Call Builder]
+  B --> ABI[ABI Encode / Decode]
+  ABI --> RPC[eth_call / eth_estimateGas]
+  RPC --> N[(EVM Node)]
+  B --> TX[Transaction Orchestrator]
+  TX --> S[Signer Port]
+  TX --> RPC

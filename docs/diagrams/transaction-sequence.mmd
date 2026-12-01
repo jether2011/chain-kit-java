@@ -1,0 +1,28 @@
+sequenceDiagram
+  actor Caller
+  participant API as Transfer API
+  participant Core as Tx Orchestrator
+  participant RPC as RPC Port
+  participant Signer as Signer Port
+  participant Node as EVM Node
+  Caller->>API: transfer intent + signer
+  API->>Core: Validate chain / amount / policy
+  Core->>RPC: Chain ID, nonce, fees, gas
+  RPC->>Node: RPC reads
+  Node-->>RPC: Network context
+  Core->>Signer: Sign typed EIP-1559 payload
+  Signer-->>Core: Signature
+  Core->>RPC: Broadcast signed raw transaction
+  RPC->>Node: eth_sendRawTransaction
+  alt accepted
+    Node-->>Core: Tx hash
+    Core-->>Caller: Submitted hash
+  else ambiguous timeout
+    Core-->>Caller: Submission unknown; reconcile by hash
+  end
+  opt Wait for confirmation
+    loop bounded polling
+      Core->>RPC: Receipt and canonicality checks
+    end
+    Core-->>Caller: Confirmation result
+  end
